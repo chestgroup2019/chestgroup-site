@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>予約（紹介コード入力）| CHEST GROUP</title>
+  <meta name="description" content="紹介制のため、紹介コードを入力してください。正しい場合のみ予約ページへ進めます。" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .box{max-width:760px;margin:0 auto;padding:18px}
+    .input{
+      width:100%;
+      padding:12px 14px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      font-size:16px;
+      background:#fff;
+    }
+    .ok{
+      background:rgba(124,199,182,.18);
+      border:1px solid rgba(124,199,182,.35);
+      border-radius:var(--radius);
+      padding:12px 14px;
+    }
+    .ng{
+      background:rgba(255,211,107,.22);
+      border:1px solid rgba(255,211,107,.38);
+      border-radius:var(--radius);
+      padding:12px 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="logo"><span class="logo-badge" aria-hidden="true"></span>CHEST GROUP</div>
+        <nav aria-label="primary">
+          <a href="index.html">Home</a>
+          <a href="kids-sports.html">キッズスポーツ</a>
+          <a href="invite.html">予約</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <h1>予約（紹介コード入力）</h1>
+        <p class="lead">
+          安心な運用のため紹介制です。紹介者から受け取ったコードを入力してください。<br>
+          コードが一致した場合のみ、予約ページへのボタンが表示されます。
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="box">
+    <div class="card">
+      <h2>紹介コード</h2>
+      <p class="muted small" style="margin-top:0">英字（大文字・小文字どちらでもOK）</p>
+
+      <label for="code" class="small" style="font-weight:900">入力欄</label>
+      <input id="code" class="input" type="password" inputmode="latin" autocomplete="off" placeholder="Enter code" />
+
+      <div class="actions">
+        <button class="btn btn-primary" id="checkBtn" type="button">確認する</button>
+        <a class="btn btn-ghost" href="kids-sports.html">戻る</a>
+      </div>
+
+      <!-- ここにだけ結果が出ます（コード自体は絶対出しません） -->
+      <div id="result" style="margin-top:12px;"></div>
+
+      <div class="note small" style="margin-top:12px">
+        ※コードが分からない場合は紹介者へご確認ください。
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="kids-sports.html">キッズスポーツ</a>
+        <a href="invite.html">予約</a>
+      </div>
+      <p class="small muted" style="margin:10px 0 0">© CHEST GROUP</p>
+    </div>
+  </footer>
+
+<script>
+  // 画面に表示しない（判定にだけ使う）
+  const VALID_CODE = "KIDS";
+
+  // あなたの予約URL（必要なら変更）
+  const RESERVE_URL = "https://calendar.google.com/calendar/appointments/AcZssZ0Pd86K2Y2nXPvMrslkPDg-ePdn14qnzjfYXcI=";
+
+  const codeEl = document.getElementById("code");
+  const resultEl = document.getElementById("result");
+  const btn = document.getElementById("checkBtn");
+
+  const normalize = (s) => (s || "").trim().toUpperCase();
+
+  function renderOk(){
+    // 表示するのは「成功メッセージ」と「予約ボタン」だけ（コードは表示しない）
+    resultEl.innerHTML = `
+      <div class="ok">
+        <b>確認できました。</b><br>
+        下のボタンから予約ページへ進めます。
+        <div class="actions" style="margin-top:10px">
+          <a class="btn btn-primary" href="${RESERVE_URL}" target="_blank" rel="nofollow noopener">
+            予約ページへ進む
+          </a>
+        </div>
+      </div>`;
+  }
+
+  function renderNg(){
+    resultEl.innerHTML = `
+      <div class="ng">
+        <b>コードが一致しません。</b><br>
+        入力内容（英字・スペース）をご確認ください。
+      </div>`;
+  }
+
+  function check(){
+    if (normalize(codeEl.value) === normalize(VALID_CODE)) renderOk();
+    else renderNg();
+  }
+
+  btn.addEventListener("click", check);
+  codeEl.addEventListener("keydown", (e)=>{ if(e.key==="Enter") check(); });
+</script>
+
+</body>
+</html>

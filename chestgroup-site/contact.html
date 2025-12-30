@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>お問い合わせ | CHEST GROUP</title>
+  <meta name="description" content="CHEST GROUP（キッズスポーツ出張サポート）のお問い合わせページ。相談内容・年齢・エリアなどを入力して、メール作成画面から送信できます。" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Header（index / kids-sports / pricing と統一） -->
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="logo"><span class="logo-badge" aria-hidden="true"></span>CHEST GROUP</div>
+        <nav aria-label="primary">
+          <a href="index.html">Home</a>
+          <a href="kids-sports.html">キッズスポーツ</a>
+          <a href="pricing.html">料金表/割引制度</a>
+          <a href="invite.html">予約（スケジュール）</a>
+          <a href="blog.html">BLOG</a>
+          <a href="contact.html" aria-current="page">お問い合わせ</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <div class="pills">
+          <span class="pill"><span class="dot" aria-hidden="true"></span>メールで受付</span>
+          <span class="pill"><span class="dot" aria-hidden="true" style="background:var(--honey)"></span>短文OK</span>
+          <span class="pill"><span class="dot" aria-hidden="true" style="background:var(--brand)"></span>24h送信可</span>
+        </div>
+
+        <h1>お問い合わせ</h1>
+        <p class="lead">
+          「この子の場合、何から始めるのが合う？」<br>
+          「縄跳び・かけっこ・ボール、どれを優先したらいい？」<br>
+          迷ったら、短くて大丈夫なので一度ご連絡ください。
+        </p>
+
+        <div class="note small" style="margin-top:12px">
+          ※安心してご利用いただくため、現在は<strong>紹介制</strong>となっております。<br>
+          予約は紹介コード入力後にご案内します（お問い合わせは可能です）。
+        </div>
+
+        <div class="actions" style="margin-top:14px">
+          <a class="btn btn-primary" href="#mail">メールで相談する</a>
+          <a class="btn btn-ghost" href="invite.html">空き確認・予約へ</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Body -->
+  <section class="section">
+    <div class="container grid grid-2">
+      <!-- Left: guide -->
+      <div class="card">
+        <h2>よくある相談（例）</h2>
+        <div class="hr"></div>
+
+        <div class="grid grid-2">
+          <div class="note">
+            <h3 style="margin:0 0 6px">縄跳び</h3>
+            <p class="muted small" style="margin:0">
+              引っかかる／怖がる／回せない／跳べない。<br>
+              まず「回す」と「跳ぶ」を分けて整理します。
+            </p>
+          </div>
+
+          <div class="note">
+            <h3 style="margin:0 0 6px">かけっこ</h3>
+            <p class="muted small" style="margin:0">
+              速くならない／フォームが崩れる／腕が振れない。<br>
+              姿勢と接地から整えることが多いです。
+            </p>
+          </div>
+
+          <div class="note">
+            <h3 style="margin:0 0 6px">ボール</h3>
+            <p class="muted small" style="margin:0">
+              怖い／避ける／取れない／投げられない。<br>
+              怖さが強い子は「当たらない導入」から始めます。
+            </p>
+          </div>
+
+          <div class="note">
+            <h3 style="margin:0 0 6px">兄弟・お友だち</h3>
+            <p class="muted small" style="margin:0">
+              複数名対応も可能です。<br>
+              年齢と人数だけ先に教えてください。
+            </p>
+          </div>
+        </div>
+
+        <div class="note small" style="margin-top:14px">
+          「状況がうまく説明できない」でも大丈夫です。<br>
+          こちらから質問しますので、分かる範囲でOKです。
+        </div>
+      </div>
+
+      <!-- Right: mail composer -->
+      <div class="card" id="mail">
+        <h2>メール作成（入力→ボタンで開きます）</h2>
+        <p class="muted" style="margin:0">
+          入力後に「メールを開く」を押すと、メールアプリが起動して本文が自動で入ります。<br>
+          送信は<strong>最後にご自身で</strong>行ってください。
+        </p>
+        <div class="hr"></div>
+
+        <form id="contactForm" onsubmit="return false;">
+          <div class="grid grid-2">
+            <div>
+              <label class="small muted" for="name">お名前（任意）</label><br>
+              <input id="name" type="text" placeholder="例：Kさん"
+                style="width:100%; padding:12px; border-radius:14px; border:1px solid rgba(0,0,0,.12);" />
+            </div>
+            <div>
+              <label class="small muted" for="age">お子さま年齢（任意）</label><br>
+              <input id="age" type="text" placeholder="例：小2 / 年長 / 7歳"
+                style="width:100%; padding:12px; border-radius:14px; border:1px solid rgba(0,0,0,.12);" />
+            </div>
+          </div>
+
+          <div class="grid grid-2" style="margin-top:12px">
+            <div>
+              <label class="small muted" for="area">希望エリア（任意）</label><br>
+              <input id="area" type="text" placeholder="例：国立市 / 立川 / 府中 など"
+                style="width:100%; padding:12px; border-radius:14px; border:1px solid rgba(0,0,0,.12);" />
+            </div>
+            <div>
+              <label class="small muted" for="topic">相談カテゴリ（任意）</label><br>
+              <select id="topic"
+                style="width:100%; padding:12px; border-radius:14px; border:1px solid rgba(0,0,0,.12); background:#fff;">
+                <option value="">選択してください</option>
+                <option value="縄跳び">縄跳び</option>
+                <option value="かけっこ">かけっこ</option>
+                <option value="ボール">ボール</option>
+                <option value="外遊び・体力づくり">外遊び・体力づくり</option>
+                <option value="幼児体操">幼児体操</option>
+                <option value="サッカー">サッカー</option>
+                <option value="兄弟・複数名">兄弟・複数名</option>
+                <option value="その他">その他</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <label class="small muted" for="message">内容（任意）</label><br>
+            <textarea id="message" rows="7"
+              placeholder="例：縄跳びが引っかかって嫌がります。まず何をすると良いですか？／希望は土日午前です。"
+              style="width:100%; padding:12px; border-radius:14px; border:1px solid rgba(0,0,0,.12); resize:vertical;"></textarea>
+          </div>
+
+          <div class="note small" style="margin-top:12px">
+            ※迷惑メール対策のため、ページ上にメールアドレス文字列は表示しません。<br>
+            ※ボタンを押してもメールが開かない場合は、端末の「既定のメールアプリ」設定をご確認ください。
+          </div>
+
+          <div class="actions" style="margin-top:14px">
+            <button class="btn btn-primary" type="button" id="openMailBtn">メールを開く</button>
+            <a class="btn btn-ghost" href="invite.html">予約（紹介コード入力）へ</a>
+          </div>
+        </form>
+
+        <div class="hr"></div>
+
+        <div class="note">
+          <h3 style="margin:0 0 6px">返信を早くするコツ</h3>
+          <p class="muted small" style="margin:0">
+            ・年齢（例：小2）<br>
+            ・困りごと（縄跳び/かけっこ/ボールなど）<br>
+            ・場所（市区町村レベル）<br>
+            この3つだけでもOKです。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="kids-sports.html">キッズスポーツ</a>
+        <a href="pricing.html">料金表/割引制度</a>
+        <a href="invite.html">予約</a>
+        <a href="blog.html">BLOG</a>
+        <a href="terms.html">利用規約</a>
+        <a href="privacy.html">個人情報</a>
+        <a href="tokushoho.html">特商法</a>
+        <a href="contact.html">お問い合わせ</a>
+      </div>
+      <p class="small muted" style="margin:10px 0 0">© CHEST GROUP</p>
+    </div>
+  </footer>
+
+  <script>
+    // 画面上にメールアドレス文字列を出さない（迷惑メール対策）
+    // base64: "chestgroup2019@gmail.com"
+    const encoded = "Y2hlc3Rncm91cDIwMTlAZ21haWwuY29t";
+    const to = atob(encoded);
+
+    function sanitize(s) {
+      return (s || "").replace(/\r?\n/g, "\n").trim();
+    }
+
+    document.getElementById("openMailBtn").addEventListener("click", () => {
+      const name = sanitize(document.getElementById("name").value);
+      const age = sanitize(document.getElementById("age").value);
+      const area = sanitize(document.getElementById("area").value);
+      const topic = sanitize(document.getElementById("topic").value);
+      const msg = sanitize(document.getElementById("message").value);
+
+      const subjectParts = [];
+      subjectParts.push("CHEST GROUP お問い合わせ");
+      if (topic) subjectParts.push("[" + topic + "]");
+      const subject = subjectParts.join(" ");
+
+      const lines = [];
+      lines.push("【お名前】" + (name || "（未記入）"));
+      lines.push("【お子さま年齢】" + (age || "（未記入）"));
+      lines.push("【希望エリア】" + (area || "（未記入）"));
+      lines.push("【相談カテゴリ】" + (topic || "（未選択）"));
+      lines.push("");
+      lines.push("【内容】");
+      lines.push(msg || "（未記入）");
+      lines.push("");
+      lines.push("――――――――――");
+      lines.push("※このメールはCHEST GROUPサイトのお問い合わせページから作成されました。");
+
+      const body = lines.join("\n");
+
+      const mailto =
+        "mailto:" + encodeURIComponent(to) +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+      window.location.href = mailto;
+    });
+  </script>
+</body>
+</html>
